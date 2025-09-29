@@ -7,13 +7,13 @@ const products = [
     { id: 3, name: 'Product 3', price: 30 },
 ]
 
-const ProductList = () => {
+const ProductList = ({ onAddToCart }) => {
     return (
         <div>
             <h2>Products</h2>
             <ul>
                 {products.map((product) => (
-                    <Product key={product.id} product={product} />
+                    <Product key={product.id} product={product} onAddToCart={onAddToCart} />
                 ))}
             </ul>
         </div>

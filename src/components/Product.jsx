@@ -1,12 +1,8 @@
-import React, { useContext } from 'react'
-import { CartContext } from '../context/CartContext'
-import { addToCart } from '../actions/cartActions'
+import React from 'react'
 
-const Product = ({ product }) => {
-    const { dispatch } = useContext(CartContext)
-
+const Product = ({ product, onAddToCart }) => {
     const handleAddToCart = () => {
-        dispatch(addToCart(product))
+        onAddToCart(product)
     }
 
     return (

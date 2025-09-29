@@ -1,25 +1,14 @@
-import React, { useContext, useState } from 'react'
-import { CartContext } from '../context/CartContext'
-import { removeFromCart, updateQuantity, applyPromoCode } from '../actions/cartActions'
+import React, { useState } from 'react'
 
-const Cart = () => {
-    const { cart, dispatch } = useContext(CartContext)
+const Cart = ({ cart, onRemoveFromCart, onUpdateQuantity, onApplyPromoCode }) => {
     const [promoCode, setPromoCode] = useState('')
 
-    const handleRemoveFromCart = (product) => {
-        dispatch(removeFromCart(product))
-    }
-
     const handleUpdateQuantity = (product, quantity) => {
-        if (quantity <= 0) {
-            handleRemoveFromCart(product)
-        } else {
-            dispatch(updateQuantity(product, quantity))
-        }
+        onUpdateQuantity(product, quantity)
     }
 
     const handleApplyPromoCode = () => {
-        dispatch(applyPromoCode(promoCode))
+        onApplyPromoCode(promoCode)
     }
 
     return (
@@ -38,7 +27,7 @@ const Cart = () => {
                                     value={item.quantity}
                                     onChange={(e) => handleUpdateQuantity(item, parseInt(e.target.value, 10))}
                                 />
-                                <button onClick={() => handleRemoveFromCart(item)}>Remove</button>
+                                <button onClick={() => onRemoveFromCart(item)}>Remove</button>
                             </li>
                         ))}
                     </ul>
